@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Schedule - Smart Health Assistant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #007BFF;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-container input, .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        .appointment-list, .appointment-history {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .appointment-item {
+            background-color: #e3f2fd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Smart Health Assistant - Schedule an Appointment
+    </header>
+
+    <div class="container">
+
+        <div class="form-container">
+            <h2>Schedule a New Appointment</h2>
+
+            <form id="appointment-form">
+
+                <!-- Name -->
+                <label for="patient-name">Your Name:</label>
+                <input type="text" id="patient-name" name="patient-name" placeholder="Enter your name" required>
+
+                <!-- Date and Time -->
+                <label for="appointment-date">Appointment Date & Time:</label>
+                <input type="datetime-local" id="appointment-date" name="appointment-date" required>
+
+                <!-- Appointment Description -->
+                <label for="appointment-description">Description (Optional):</label>
+                <input type="text" id="appointment-description" name="appointment-description" placeholder="Reason for appointment">
+
+                <!-- Submit Button -->
+                <button type="submit">Schedule Appointment</button>
+            </form>
+        </div>
+
+        <!-- Current Appointments Section -->
+        <div class="appointment-list">
+            <h3>Your Current Scheduled Appointments</h3>
+            <div id="appointment-container"></div>
+        </div>
+
+        <!-- Appointment History Section -->
+        <div class="appointment-history">
+            <h3>Previous Appointment History</h3>
+            <div id="history-container"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize appointment history (persistent during session)
+        let appointmentHistory = JSON.parse(sessionStorage.getItem('appointments')) || [];
+
+        // Render the appointment history
+        function renderHistory() {
+            const historyContainer = document.getElementById('history-container');
+            historyContainer.innerHTML = '';
+            if (appointmentHistory.length > 0) {
+                appointmentHistory.forEach(function(appointment) {
+                    const appointmentItem = document.createElement('div');
+                    appointmentItem.classList.add('appointment-item');
+                    appointmentItem.innerHTML = `
+                        <strong>Name: ${appointment.name}</strong><br>
+                        <small>Appointment Date & Time: ${new Date(appointment.date).toLocaleString()}</small><br>
+                        <p><strong>Description:</strong> ${appointment.description || 'No description provided'}</p>
+                    `;
+                    historyContainer.appendChild(appointmentItem);
+                });
+            } else {
+                historyContainer.innerHTML = '<p>No previous appointments found.</p>';
+            }
+        }
+
+        // Render current appointments
+        function renderCurrentAppointments() {
+            const currentContainer = document.getElementById('appointment-container');
+            currentContainer.innerHTML = '';
+            if (appointmentHistory.length > 0) {
+                const currentAppointment = appointmentHistory[appointmentHistory.length - 1]; // Last added appointment
+                const currentItem = document.createElement('div');
+                currentItem.classList.add('appointment-item');
+                currentItem.innerHTML = `
+                    <strong>Name: ${currentAppointment.name}</strong><br>
+                    <small>Appointment Date & Time: ${new Date(currentAppointment.date).toLocaleString()}</small><br>
+                    <p><strong>Description:</strong> ${currentAppointment.description || 'No description provided'}</p>
+                `;
+                currentContainer.appendChild(currentItem);
+            } else {
+                currentContainer.innerHTML = '<p>No current appointment scheduled.</p>';
+            }
+        }
+
+        // Handle form submission and add appointment to the list
+        document.getElementById('appointment-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get the user input values
+            const patientName = document.getElementById('patient-name').value;
+            const appointmentDate = document.getElementById('appointment-date').value;
+            const appointmentDescription = document.getElementById('appointment-description').value;
+
+            // Create a new appointment item
+            const newAppointment = {
+                name: patientName,
+                date: appointmentDate,
+                description: appointmentDescription
+            };
+
+            // Add the new appointment to the history
+            appointmentHistory.push(newAppointment);
+
+            // Store updated appointment history in session storage
+            sessionStorage.setItem('appointments', JSON.stringify(appointmentHistory));
+
+            // Reset the form for new appointment
+            document.getElementById('appointment-form').reset();
+
+            // Render the updated current and history appointments
+            renderCurrentAppointments();
+            renderHistory();
+
+            // Optionally, alert the user
+            alert('Your appointment has been scheduled!');
+        });
+
+        // Initial render of appointments (current and history)
+        renderCurrentAppointments();
+        renderHistory();
+    </script>
+
+</body>
+</html>

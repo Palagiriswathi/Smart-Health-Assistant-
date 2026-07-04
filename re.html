@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Reminder - Smart Health Assistant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #007BFF;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-container input, .form-container textarea, .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        .reminder-list {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .reminder-item {
+            background-color: #e3f2fd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Smart Health Assistant - Set Medication Reminders
+    </header>
+
+    <div class="container">
+
+        <div class="form-container">
+            <h2>Set a Medication Reminder</h2>
+
+            <form id="medication-form">
+
+                <!-- Medication Fields (Multiple) -->
+                <div id="medication-fields-container">
+                    <div class="medication-fields">
+                        <label for="medication-name">Medication Name:</label>
+                        <input type="text" class="medication-name" placeholder="e.g., Aspirin, Metformin" required>
+
+                        <label for="medication-description">Description:</label>
+                        <textarea class="medication-description" rows="4" placeholder="e.g., Take one tablet, 500mg" required></textarea>
+
+                        <label for="medication-time">Reminder Time:</label>
+                        <input type="datetime-local" class="medication-time" required>
+
+                        <hr>
+                    </div>
+                </div>
+
+                <!-- Add More Button -->
+                <button type="button" id="add-more-btn">Add More Medication Reminder</button>
+                <br><br>
+
+                <!-- Submit Button -->
+                <button type="submit">Set Reminders</button>
+            </form>
+        </div>
+
+        <!-- Medication Reminder List -->
+        <div class="reminder-list">
+            <h3>Your Set Medication Reminders</h3>
+
+            <div id="reminder-container"></div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Function to add more medication fields dynamically
+        document.getElementById('add-more-btn').addEventListener('click', function() {
+            const container = document.getElementById('medication-fields-container');
+            const newFields = document.createElement('div');
+            newFields.classList.add('medication-fields');
+            newFields.innerHTML = `
+                <label for="medication-name">Medication Name:</label>
+                <input type="text" class="medication-name" placeholder="e.g., Aspirin, Metformin" required>
+                
+                <label for="medication-description">Description:</label>
+                <textarea class="medication-description" rows="4" placeholder="e.g., Take one tablet, 500mg" required></textarea>
+
+                <label for="medication-time">Reminder Time:</label>
+                <input type="datetime-local" class="medication-time" required>
+
+                <hr>
+            `;
+            container.appendChild(newFields);
+        });
+
+        // Handle form submission and add medication reminders to the list
+        document.getElementById('medication-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const medicationNames = document.querySelectorAll('.medication-name');
+            const medicationDescriptions = document.querySelectorAll('.medication-description');
+            const medicationTimes = document.querySelectorAll('.medication-time');
+
+            for (let i = 0; i < medicationNames.length; i++) {
+                const medicationName = medicationNames[i].value;
+                const medicationDescription = medicationDescriptions[i].value;
+                const medicationTime = medicationTimes[i].value;
+
+                // Create a new reminder item
+                const reminderItem = document.createElement('div');
+                reminderItem.classList.add('reminder-item');
+
+                // Set the content of the reminder
+                reminderItem.innerHTML = `
+                    <strong>Medication: ${medicationName}</strong><br>
+                    <small>Reminder time: ${new Date(medicationTime).toLocaleString()}</small><br>
+                    <p>${medicationDescription}</p>
+                `;
+
+                // Append the new reminder to the container
+                document.getElementById('reminder-container').appendChild(reminderItem);
+            }
+
+            // Reset the form (keep the original fields)
+            document.getElementById('medication-form').reset();
+
+            alert('Your medication reminders have been set!');
+        });
+    </script>
+
+</body>
+</html>

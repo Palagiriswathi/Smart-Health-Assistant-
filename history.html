@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical History - Smart Health Assistant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #007BFF;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-container input, .form-container textarea, .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        .history-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .history-container h3 {
+            color: #007BFF;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .history-item {
+            background-color: #e9f7fe;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Smart Health Assistant - Medical History
+    </header>
+
+    <div class="container">
+
+        <div class="form-container">
+            <h2>Update Your Medical History</h2>
+
+            <form id="medical-history-form">
+
+                <!-- Past Diagnoses -->
+                <label for="diagnoses">Past Diagnoses:</label>
+                <textarea id="diagnoses" name="diagnoses" rows="4" placeholder="List any past diagnoses, e.g., Diabetes, Hypertension"></textarea>
+
+                <!-- Past Surgeries -->
+                <label for="surgeries">Past Surgeries:</label>
+                <textarea id="surgeries" name="surgeries" rows="4" placeholder="List any surgeries you've had, e.g., Gallbladder removal, Appendectomy"></textarea>
+
+                <!-- Medications -->
+                <label for="medications">Current Medications:</label>
+                <textarea id="medications" name="medications" rows="4" placeholder="List any current medications you're taking, e.g., Insulin, Blood pressure medication"></textarea>
+
+                <!-- Allergies -->
+                <label for="allergies">Allergies:</label>
+                <input type="text" id="allergies" name="allergies" placeholder="e.g., Penicillin, Pollen">
+
+                <!-- Family History -->
+                <label for="family-history">Family History:</label>
+                <textarea id="family-history" name="family-history" rows="4" placeholder="List any family health conditions, e.g., Heart disease, Cancer"></textarea>
+
+                <!-- Submit Button -->
+                <button type="submit">Save Medical History</button>
+            </form>
+        </div>
+
+        <!-- Medical History Overview -->
+        <div class="history-container">
+            <h3>Your Medical History</h3>
+
+            <div class="history-item">
+                <strong>Past Diagnoses:</strong>
+                <p id="view-diagnoses">No diagnoses recorded.</p>
+            </div>
+
+            <div class="history-item">
+                <strong>Past Surgeries:</strong>
+                <p id="view-surgeries">No surgeries recorded.</p>
+            </div>
+
+            <div class="history-item">
+                <strong>Current Medications:</strong>
+                <p id="view-medications">No medications recorded.</p>
+            </div>
+
+            <div class="history-item">
+                <strong>Allergies:</strong>
+                <p id="view-allergies">No allergies recorded.</p>
+            </div>
+
+            <div class="history-item">
+                <strong>Family History:</strong>
+                <p id="view-family-history">No family history recorded.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Handle form submission and store data (for demonstration purposes)
+        document.getElementById('medical-history-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get user input values
+            const diagnoses = document.getElementById('diagnoses').value;
+            const surgeries = document.getElementById('surgeries').value;
+            const medications = document.getElementById('medications').value;
+            const allergies = document.getElementById('allergies').value;
+            const familyHistory = document.getElementById('family-history').value;
+
+            // Display the data in the overview section
+            document.getElementById('view-diagnoses').textContent = diagnoses || 'No diagnoses recorded.';
+            document.getElementById('view-surgeries').textContent = surgeries || 'No surgeries recorded.';
+            document.getElementById('view-medications').textContent = medications || 'No medications recorded.';
+            document.getElementById('view-allergies').textContent = allergies || 'No allergies recorded.';
+            document.getElementById('view-family-history').textContent = familyHistory || 'No family history recorded.';
+
+            // Optionally, send the data to a server here (using fetch or AJAX)
+            alert('Your medical history has been saved!');
+        });
+    </script>
+
+</body>
+</html>

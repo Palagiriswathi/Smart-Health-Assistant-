@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medicine Intake Tracker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #008080;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    form {
+      background: white;
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💊 Medicine Intake Reminder</h1>
+
+  <form id="medicineForm">
+    <label for="medName">Medicine Name:</label>
+    <input type="text" id="medName" name="medName" required>
+
+    <label for="dosage">Dosage:</label>
+    <input type="text" id="dosage" name="dosage" required>
+
+    <label for="time">Intake Time:</label>
+    <input type="time" id="time" name="time" required>
+
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+      <option value="upcoming">Upcoming</option>
+      <option value="taken">Taken</option>
+      <option value="missed">Missed</option>
+    </select>
+
+    <button type="submit">Add Reminder</button>
+    <div class="note">Form submission not connected to backend.</div>
+  </form>
+
+</body>
+</html>

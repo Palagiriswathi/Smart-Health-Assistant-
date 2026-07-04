@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Health Assistant - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fc;
+        }
+
+        header {
+            background-color: #007BFF;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .dashboard {
+            text-align: center;
+            margin: 40px;
+        }
+
+        .dashboard h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .button-container button {
+            background-color: #4CAF50;
+            border: none;
+            padding: 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .button-container button:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #f1f1f1;
+            padding: 15px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to Smart Health Assistant</h1>
+        <nav>
+            <ul>
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="#" id="logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="dashboard">
+        <h2>How can I assist you today?</h2>
+        
+        <div class="button-container">
+            <button id="symptom-button">Submit Symptoms</button>
+            <button id="health-advice-button">Get Health Advice</button>
+            <button id="history-button">View Medical History</button>
+            <button id="fitness-button">Track Fitness</button>
+            <button id="diet-button">Nutrition Tips</button>
+            <button id="appointment-button">Book Appointment</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('symptom-button').addEventListener('click', function() {
+            window.location.href = 'submit-symptoms.html'; // Navigate to a new page for symptom submission
+        });
+
+        document.getElementById('health-advice-button').addEventListener('click', function() {
+            alert('Here, you can get health advice based on your symptoms or general wellness!');
+        });
+
+        document.getElementById('history-button').addEventListener('click', function() {
+            window.location.href = 'medical-history.html'; // Navigate to the page where user can see their medical history
+        });
+
+        document.getElementById('fitness-button').addEventListener('click', function() {
+            alert('Track your fitness data here and get insights!');
+        });
+
+        document.getElementById('diet-button').addEventListener('click', function() {
+            alert('Get personalized nutrition tips here based on your health and lifestyle!');
+        });
+
+        document.getElementById('appointment-button').addEventListener('click', function() {
+            alert('Book your doctor appointments or telehealth sessions through this feature!');
+        });
+
+        document.getElementById('logout').addEventListener('click', function() {
+            alert('Logging out...');
+            // Logic to clear session or JWT token here
+            window.location.href = 'login.html'; // Redirect to login page after logout
+        });
+    </script>
+
+</body>
+</html>

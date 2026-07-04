@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Fitness - Smart Health Assistant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f1f3f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #28a745;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-container input, .form-container select, .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #0056b3;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            height: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .progress {
+            background-color: #28a745;
+            height: 100%;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            padding-top: 3px;
+        }
+
+        .history-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th, .history-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .history-table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Track Fitness - Smart Health Assistant
+    </header>
+
+    <div class="container">
+        <!-- Fitness Log Form -->
+        <div class="form-container">
+            <h2>Log Your Fitness Activity</h2>
+            <label for="exercise-type">Exercise Type:</label>
+            <select id="exercise-type">
+                <option value="running">Running</option>
+                <option value="cycling">Cycling</option>
+                <option value="walking">Walking</option>
+                <option value="swimming">Swimming</option>
+                <option value="yoga">Yoga</option>
+                <option value="strength-training">Strength Training</option>
+            </select>
+
+            <label for="duration">Duration (in minutes):</label>
+            <input type="number" id="duration" placeholder="Enter duration in minutes">
+
+            <label for="calories-burned">Calories Burned (kcal):</label>
+            <input type="number" id="calories-burned" placeholder="Enter calories burned">
+
+            <button onclick="logFitness()">Log Activity</button>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-container">
+            <h3>Your Fitness Progress</h3>
+            <div class="progress-bar">
+                <div id="progress-bar" class="progress" style="width: 0%">0%</div>
+            </div>
+            <p>Goal: 500 kcal burned per day</p>
+        </div>
+
+        <!-- Activity History Section -->
+        <div class="history-container">
+            <h3>Activity History</h3>
+            <table class="history-table" id="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Exercise Type</th>
+                        <th>Duration (min)</th>
+                        <th>Calories Burned (kcal)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- History rows will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let totalCaloriesBurned = 0;
+
+        // Function to log fitness activity
+        function logFitness() {
+            const exerciseType = document.getElementById('exercise-type').value;
+            const duration = parseInt(document.getElementById('duration').value);
+            const caloriesBurned = parseInt(document.getElementById('calories-burned').value);
+
+            if (!duration || !caloriesBurned) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            // Update the total calories burned
+            totalCaloriesBurned += caloriesBurned;
+
+            // Update the progress bar
+            const goal = 500; // Set a daily goal of 500 kcal
+            const progressPercentage = Math.min((totalCaloriesBurned / goal) * 100, 100);
+            document.getElementById('progress-bar').style.width = progressPercentage + '%';
+            document.getElementById('progress-bar').innerText = Math.round(progressPercentage) + '%';
+
+            // Add activity to the history table
+            const table = document.getElementById('history-table').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            const dateCell = newRow.insertCell(0);
+            const exerciseTypeCell = newRow.insertCell(1);
+            const durationCell = newRow.insertCell(2);
+            const caloriesCell = newRow.insertCell(3);
+
+            const today = new Date();
+            const dateString = today.toLocaleDateString();
+            dateCell.innerText = dateString;
+            exerciseTypeCell.innerText = exerciseType.charAt(0).toUpperCase() + exerciseType.slice(1);
+            durationCell.innerText = duration;
+            caloriesCell.innerText = caloriesBurned;
+
+            // Clear input fields after logging
+            document.getElementById('duration').value = '';
+            document.getElementById('calories-burned').value = '';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Tips Based on Symptoms</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #007bff;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-container select, .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        .tips-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .nutrition-tip {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Nutrition Tips Based on Symptoms
+    </header>
+
+    <div class="container">
+
+        <!-- Form to select symptoms -->
+        <div class="form-container">
+            <h2>Select Your Symptoms</h2>
+            <label for="symptom-select">Choose a symptom:</label>
+            <select id="symptom-select" name="symptom">
+                <option value="">--Select a symptom--</option>
+                <option value="fatigue">Fatigue</option>
+                <option value="headache">Headache</option>
+                <option value="stress">Stress</option>
+                <option value="digestion">Poor Digestion</option>
+                <option value="skin">Skin Issues</option>
+                <option value="immune">Weak Immune System</option>
+            </select>
+            <button type="button" onclick="showNutritionTips()">Get Nutrition Tips</button>
+        </div>
+
+        <!-- Nutrition Tips Section -->
+        <div class="tips-container">
+            <div id="fatigue-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Fatigue</h3>
+                <ul>
+                    <li>Consume more iron-rich foods like spinach, lentils, and red meat.</li>
+                    <li>Ensure adequate vitamin B12 intake from eggs, dairy, and fortified cereals.</li>
+                    <li>Drink water regularly to stay hydrated and improve energy levels.</li>
+                    <li>Snack on nuts, seeds, and avocados for healthy fats and energy.</li>
+                </ul>
+            </div>
+
+            <div id="headache-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Headaches</h3>
+                <ul>
+                    <li>Increase magnesium intake with foods like almonds, spinach, and bananas.</li>
+                    <li>Consume hydration-rich foods like cucumbers, watermelon, and coconut water.</li>
+                    <li>Avoid excessive caffeine or sugar, as they may trigger headaches.</li>
+                    <li>Eat omega-3 rich foods like salmon, chia seeds, and walnuts to reduce inflammation.</li>
+                </ul>
+            </div>
+
+            <div id="stress-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Stress</h3>
+                <ul>
+                    <li>Increase your intake of vitamin C-rich foods like oranges, strawberries, and bell peppers.</li>
+                    <li>Consume more magnesium through dark leafy greens, bananas, and dark chocolate.</li>
+                    <li>Omega-3 fatty acids found in salmon, flaxseeds, and chia seeds help reduce stress hormones.</li>
+                    <li>Stay hydrated and avoid alcohol or sugary drinks that can worsen stress.</li>
+                </ul>
+            </div>
+
+            <div id="digestion-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Poor Digestion</h3>
+                <ul>
+                    <li>Include probiotic-rich foods like yogurt, kefir, and fermented foods in your diet.</li>
+                    <li>Eat more fiber-rich foods like whole grains, beans, and vegetables to support digestion.</li>
+                    <li>Drink ginger or peppermint tea to soothe digestive discomfort.</li>
+                    <li>Avoid processed foods and sugary snacks that can disrupt gut health.</li>
+                </ul>
+            </div>
+
+            <div id="skin-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Skin Issues</h3>
+                <ul>
+                    <li>Consume more vitamin E-rich foods like almonds, sunflower seeds, and spinach.</li>
+                    <li>Eat omega-3 fatty acids to reduce skin inflammation, found in salmon and flaxseeds.</li>
+                    <li>Drink plenty of water and include cucumber and watermelon to keep your skin hydrated.</li>
+                    <li>Eat antioxidants like berries, green tea, and leafy greens to fight free radicals.</li>
+                </ul>
+            </div>
+
+            <div id="immune-tips" class="nutrition-tip hidden">
+                <h3>Nutrition Tips for Weak Immune System</h3>
+                <ul>
+                    <li>Increase your vitamin C intake with citrus fruits, bell peppers, and broccoli.</li>
+                    <li>Consume more zinc-rich foods like pumpkin seeds, beans, and cashews.</li>
+                    <li>Include garlic, ginger, and turmeric for their immune-boosting properties.</li>
+                    <li>Drink green tea and consume probiotics to maintain gut health, which supports immunity.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Function to show relevant nutrition tips based on selected symptom
+        function showNutritionTips() {
+            // Get the selected symptom from the dropdown
+            const symptom = document.getElementById('symptom-select').value;
+
+            // Hide all tip sections initially
+            const allTips = document.querySelectorAll('.nutrition-tip');
+            allTips.forEach(tip => tip.classList.add('hidden'));
+
+            // Show the corresponding tip section based on selected symptom
+            if (symptom) {
+                document.getElementById(`${symptom}-tips`).classList.remove('hidden');
+            } else {
+                alert("Please select a symptom to get nutrition tips.");
+            }
+        }
+    </script>
+
+</body>
+</html>

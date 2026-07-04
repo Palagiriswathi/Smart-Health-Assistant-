@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom and Disease Selection</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e5f5f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #007BFF;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .button-group button {
+            background-color: #f7f7f7;
+            color: #333;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .button-group button.selected {
+            background-color: #007BFF;
+            color: white;
+            border: 2px solid #007BFF;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Smart Health Assistant
+    </header>
+
+    <div class="container">
+
+        <div class="form-container">
+            <h2>Select Symptoms and Diseases</h2>
+
+            <form id="symptom-disease-form">
+
+                <!-- Symptoms Selection -->
+                <label>Select Symptoms:</label>
+                <div class="button-group" id="symptom-buttons">
+                    <button type="button" data-symptom="fever">Fever</button>
+                    <button type="button" data-symptom="cough">Cough</button>
+                    <button type="button" data-symptom="headache">Headache</button>
+                    <button type="button" data-symptom="fatigue">Fatigue</button>
+                    <button type="button" data-symptom="nausea">Nausea</button>
+                    <button type="button" data-symptom="shortness_breath">Shortness of Breath</button>
+                    <button type="button" data-symptom="chills">Chills</button>
+                    <button type="button" data-symptom="sore_throat">Sore Throat</button>
+                    <button type="button" data-symptom="body_aches">Body Aches</button>
+                    <button type="button" data-symptom="loss_taste_smell">Loss of Taste or Smell</button>
+                </div>
+
+                <!-- Diseases Selection -->
+                <label>Select Diseases:</label>
+                <div class="button-group" id="disease-buttons">
+                    <button type="button" data-disease="flu">Flu</button>
+                    <button type="button" data-disease="covid">COVID-19</button>
+                    <button type="button" data-disease="cold">Common Cold</button>
+                    <button type="button" data-disease="pneumonia">Pneumonia</button>
+                    <button type="button" data-disease="asthma">Asthma</button>
+                    <button type="button" data-disease="bronchitis">Bronchitis</button>
+                    <button type="button" data-disease="allergies">Allergies</button>
+                    <button type="button" data-disease="diabetes">Diabetes</button>
+                    <button type="button" data-disease="hypertension">Hypertension</button>
+                    <button type="button" data-disease="heart_disease">Heart Disease</button>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Health Assistant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Toggle the 'selected' class on symptom and disease buttons
+        const symptomButtons = document.querySelectorAll('#symptom-buttons button');
+        const diseaseButtons = document.querySelectorAll('#disease-buttons button');
+
+        symptomButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.classList.toggle('selected');
+            });
+        });
+
+        diseaseButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.classList.toggle('selected');
+            });
+        });
+
+        // Handle form submission
+        document.getElementById('symptom-disease-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get selected symptoms
+            const selectedSymptoms = Array.from(document.querySelectorAll('#symptom-buttons button.selected')).map(button => button.dataset.symptom);
+
+            // Get selected diseases
+            const selectedDiseases = Array.from(document.querySelectorAll('#disease-buttons button.selected')).map(button => button.dataset.disease);
+
+            // Example user data (replace with actual session data)
+            const username = 'user123'; // Replace with actual username from session
+
+            // Send selected symptoms and diseases to the backend
+            fetch('http://localhost:5000/api/health/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, symptoms: selectedSymptoms, diseases: selectedDiseases }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Your data has been successfully submitted!');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error submitting your data. Please try again.');
+            });
+        });
+    </script>
+
+</body>
+</html>
